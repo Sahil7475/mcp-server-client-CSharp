@@ -21,8 +21,7 @@ namespace MCP.Server.Services
 
         public async Task<int> CreateUserAsync(string name, string email, string address, string phone)
         {
-            Console.WriteLine($"Creating user: {name}, {email}");
-
+        
             List<User> users;
 
             if (File.Exists(_filePath))

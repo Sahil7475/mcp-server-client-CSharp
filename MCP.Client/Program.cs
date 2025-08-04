@@ -90,8 +90,6 @@ while (Console.ReadLine() is string query && !"exit".Equals(query, StringCompari
         var result = await mcpClient.CallToolAsync(selectedTool.Name, toolArguments);
 
      
-
-        // 🖨️ Print the result
         foreach (var content in result.Content)
         {
             Console.WriteLine($"{content.Type}: {content.Annotations}");

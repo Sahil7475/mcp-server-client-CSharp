@@ -3,7 +3,7 @@ using ModelContextProtocol.Server;
 using MCP.Server.Services;
 using MCP.Server.Models;
 using System.ComponentModel.DataAnnotations;
-using Microsoft.Extensions.Logging;
+using ModelContextProtocol.Protocol;
 
 
 namespace MCP.Server.Tools
@@ -12,13 +12,10 @@ namespace MCP.Server.Tools
     public class UserTool
     {
         private readonly IUserService _userService;
-        private readonly ILogger<UserTool> _logger;
 
-        public UserTool(IUserService userService, ILogger<UserTool> logger)
+        public UserTool(IUserService userService)
         {
             _userService = userService;
-            _logger = logger;
-            _logger.LogInformation("UserTool initialized!");
         }
 
         [McpServerTool, Description("Create a new user in the file")]
@@ -34,16 +31,18 @@ namespace MCP.Server.Tools
 
                 var userId = await _userService.CreateUserAsync(name,email,address,phone);
 
+                TextContentBlock contentBlock = new TextContentBlock { Text = "" }; 
+
                 return new[]
                 {
-                   new MessageContent("text",$"User {userId} created successfully.")
+                   new MessageContent($"User {userId} created successfully.",$"User {userId} created successfully.")
                 };
             }
             catch (Exception ex)
             {
                 return new[]
                 {
-                  new MessageContent("text",$"{ex} Failed to save User.")
+                  new MessageContent($"{ex} Failed to save User.",$"{ex} Failed to save User.")
                 };
             }
         }
