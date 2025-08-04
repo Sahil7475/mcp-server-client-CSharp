@@ -1,0 +1,21 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace MCP.Server.Models
+{
+    public class MessageContent
+    {
+        public string Type { get; set; }
+        public string Text { get; set; }
+
+        public MessageContent(string type, string text)
+        {
+            Type = type;
+            Text = text;
+        }
+
+    }
+}
