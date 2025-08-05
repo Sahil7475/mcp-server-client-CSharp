@@ -57,5 +57,20 @@ namespace MCP.Server.Services
 
             return newId;
         }
+
+        public async Task<List<User>> GetAllUsersAsync()
+        {
+            var jsonPath = _filePath;
+            var json = await File.ReadAllTextAsync(jsonPath);
+            return JsonSerializer.Deserialize<List<User>>(json)!;
+        }
+
+        public async Task<User> GetUserByUserIdAsync(int userId)
+        {
+            var json = await File.ReadAllTextAsync(_filePath);
+            var users = JsonSerializer.Deserialize<List<User>>(json);
+            return users?.FirstOrDefault(u => u.Id == userId);
+        }
+
     }
 }

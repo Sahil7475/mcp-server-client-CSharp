@@ -19,7 +19,7 @@ namespace MCP.Server.Tools
         }
 
         [McpServerTool, Description("Create a new user in the file")]
-        public async Task<MessageContent[]> CreateUser(
+        public async Task<ContentBlock[]> CreateUser(
         [Required,Description("Full name of the user")] string name,
         [Required,Description("Email address")] string email,
         [Required,Description("Physical address")] string address,
@@ -27,23 +27,28 @@ namespace MCP.Server.Tools
         {
             try
             {
-                Console.WriteLine(phone + "dfdfdfdf");
+                if (string.IsNullOrWhiteSpace(name) ||
+                            string.IsNullOrWhiteSpace(email) ||
+                            string.IsNullOrWhiteSpace(address) ||
+                            string.IsNullOrWhiteSpace(phone))
+                {
+                    return [new TextContentBlock { Text = "❌ Missing required fields." }];
+                }
+
+
 
                 var userId = await _userService.CreateUserAsync(name,email,address,phone);
 
-                TextContentBlock contentBlock = new TextContentBlock { Text = "" }; 
+                return [
+                            new TextContentBlock { Text = $"✅ User with userId {userId} created successfully." }
+                       ];
 
-                return new[]
-                {
-                   new MessageContent($"User {userId} created successfully.",$"User {userId} created successfully.")
-                };
             }
             catch (Exception ex)
             {
-                return new[]
-                {
-                  new MessageContent($"{ex} Failed to save User.",$"{ex} Failed to save User.")
-                };
+                return [
+                           new TextContentBlock { Text = $"❌ Failed to create user: {ex.Message}" }
+                      ];
             }
         }
     }
