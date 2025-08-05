@@ -27,6 +27,7 @@ var clientTransport = new StdioClientTransport(new()
 
 await using var mcpClient = await McpClientFactory.CreateAsync(clientTransport);
 
+
 var tools = await mcpClient.ListToolsAsync();
 var resources = await mcpClient.ListResourcesAsync();
 var resourceTemplates = await mcpClient.ListResourceTemplatesAsync();
