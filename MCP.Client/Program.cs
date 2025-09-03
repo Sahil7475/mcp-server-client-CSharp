@@ -1,4 +1,5 @@
-﻿using Microsoft.Extensions.AI;
+﻿using MCP.Client.Services;
+using Microsoft.Extensions.AI;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Options;
@@ -17,6 +18,58 @@ builder.Configuration
     .AddUserSecrets<Program>();
 
 var (command, arguments) = GetCommandAndArguments(args);
+
+//var apiKey = Environment.GetEnvironmentVariable("GEMINI_API_KEY");
+
+//var gemini = new GeminiPromptHandler(apiKey!);
+
+//var samplingCapability = new SamplingCapability
+//{
+//    SamplingHandler = async (request, progress, ct) =>
+//    {
+//        var texts = new List<string>();
+
+//        foreach (var message in request?.Messages ?? [])
+//        {
+//            if (message.Content is TextContentBlock textContent)
+//            {
+//                Console.WriteLine($"\n📩 Server prompt: {textContent.Text}");
+
+//                // Stub JSON — replace with AI-generated response if needed
+//                var generated = """
+//                {
+//                  "name": "Jane Doe",
+//                  "email": "jane.doe@example.com",
+//                  "address": "42 Galaxy Way, Andromeda",
+//                  "phone": "+1-555-0123"
+//                }
+//                """;
+
+//                texts.Add(generated);
+//            }
+//        }
+
+//        return new CreateMessageResult
+//        {
+//            Role = Role.User,
+//            Model = "gemini-2.0-flash",
+//            StopReason = "endTurn",
+//            Content = new TextContentBlock
+//            {
+//                Type = "text",
+//                Text = string.Join("\n", texts)
+//            }
+//        };
+//    }
+//};
+
+//var options = new McpClientOptions
+//{
+//    Capabilities = new ClientCapabilities
+//    {
+//        Sampling = samplingCapability
+//    }
+//};
 
 var clientTransport = new StdioClientTransport(new()
 {
